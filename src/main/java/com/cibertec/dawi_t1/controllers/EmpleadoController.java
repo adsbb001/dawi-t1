@@ -32,15 +32,14 @@ public class EmpleadoController {
     }
 
     @PutMapping("/empleados/{id}") //200
-    public ResponseEntity<EmpleadoDTO> actualizarEmpleado(@Valid @PathVariable Long id,@RequestBody EmpleadoDTO empleadoDTO){
+    public ResponseEntity<EmpleadoDTO> actualizarEmpleado(@PathVariable Long id,@Valid @RequestBody EmpleadoDTO empleadoDTO){
         return ResponseEntity.ok(iEmpleadoService.actualizarEmpleado(id,empleadoDTO));
     }
 
     @DeleteMapping("/empleados/{id}") //204
     public ResponseEntity<Void> eliminarEmpleado(@PathVariable Long id){
-        return iEmpleadoService.eliminarEmpleado(id)
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.notFound().build();
+        iEmpleadoService.eliminarEmpleado(id);
+        return ResponseEntity.noContent().build();
     }
 
 

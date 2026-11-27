@@ -10,5 +10,5 @@ public interface IEmpleadoService {
     EmpleadoDTO getEmpleado(Long id);
     EmpleadoDTO registrarEmpleado(EmpleadoDTO empleadoDTO);
     EmpleadoDTO actualizarEmpleado(Long id,EmpleadoDTO empleadoDTO);
-    boolean eliminarEmpleado(Long id);
+    void eliminarEmpleado(Long id);
 }
